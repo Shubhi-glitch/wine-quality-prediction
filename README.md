@@ -1,61 +1,32 @@
-🍷 Wine Quality Prediction
-This project predicts the quality of wine based on various chemical properties using a Machine Learning model (Random Forest Classifier).
-It also includes an interactive Streamlit web app for easy testing of predictions.
+# Wine quality prediction
 
-📌 Features
-Predict wine quality based on chemical inputs
+Predicts the quality score of a red wine from 11 lab measurements. A random forest behind a Streamlit page with a slider for each measurement.
 
-User-friendly Streamlit interface
+## Result
 
-Displays wine quality score and its interpretation (Poor / Average / Good)
+| | Accuracy |
+|---|---|
+| Training data | about 87% |
+| Test data | about 61% |
 
-Machine Learning model trained on the famous Wine Quality Dataset
+The gap shows that the model overfits. Most wines score 5 or 6, so accuracy alone also hides how it does on rare, very good or very poor wines.
 
-🛠️ Tech Stack
-Python
+## Run it
 
-Pandas, NumPy, Scikit-learn for data processing & model training
+```bash
+git clone https://github.com/Shubhi-glitch/wine-quality-prediction.git
+cd wine-quality-prediction
+pip install streamlit scikit-learn joblib numpy
+streamlit run app.py
+```
 
-Random Forest Classifier for prediction
+If the model does not load, install the scikit-learn version it was saved with.
 
-Streamlit for frontend UI
+## Data
 
-Joblib for saving/loading model and scaler
-📊 Dataset
-The dataset used is the Wine Quality Dataset from the UCI Machine Learning Repository, containing red wine samples with attributes like:
+[Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality) from the UCI Machine Learning Repository: acidity, sugar, chlorides, sulphur dioxide, density, pH, sulphates and alcohol. Scores of 3 to 4 are shown as poor, 5 to 6 as average, 7 to 8 as good.
 
-Fixed Acidity
+## Next
 
-Volatile Acidity
-
-Citric Acid
-
-Residual Sugar
-
-Chlorides
-
-Free Sulfur Dioxide
-
-Total Sulfur Dioxide
-
-Density
-
-pH
-
-Sulphates
-
-Alcohol
-
-🧠 Model Information
-Algorithm: Random Forest Classifier
-
-Train Accuracy: ~87%
-
-Test Accuracy: ~61%
-
-🎯 Quality Interpretation
-Quality Score	Interpretation
-3 - 4	Poor
-5 - 6	Average
-7 - 8	Good
-"An interactive ML app that predicts wine quality using Random Forest based on chemical properties — built with Python, Scikit-learn, and Streamlit." 🍷
+- Limit tree depth and use cross-validation to reduce overfitting
+- Report recall for each score, not only accuracy
